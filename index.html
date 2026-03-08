@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Аня, с 8 Марта 🌸</title>
+
+<style>
+body{
+ margin:0;
+ font-family:'Segoe UI',sans-serif;
+ height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:linear-gradient(135deg,#ff9ecb,#ffc7e0,#ffe6f3);
+ overflow:hidden;
+}
+
+.card{
+ text-align:center;
+ padding:40px;
+ border-radius:30px;
+ background:rgba(255,255,255,0.25);
+ backdrop-filter:blur(12px);
+ box-shadow:0 25px 50px rgba(0,0,0,0.2);
+ max-width:420px;
+}
+
+h1{margin-top:0;font-size:36px}
+
+.subtitle{font-size:18px;margin-bottom:5px}
+
+#game{
+ margin-top:20px;
+ width:320px;
+ height:320px;
+ position:relative;
+ border-radius:20px;
+ background:rgba(255,255,255,0.35);
+ overflow:hidden;
+}
+
+.flower{
+ position:absolute;
+ font-size:30px;
+ cursor:pointer;
+ transition:transform .2s;
+}
+
+.flower:hover{transform:scale(1.2)}
+
+#score{margin-top:12px;font-size:18px}
+
+button{
+ margin-top:15px;
+ padding:10px 22px;
+ font-size:16px;
+ border:none;
+ border-radius:12px;
+ background:#ff4fa3;
+ color:white;
+ cursor:pointer;
+}
+
+button:hover{opacity:0.9}
+
+/* падающие цветы фон */
+.falling{
+ position:absolute;
+ top:-20px;
+ font-size:22px;
+ animation:fall linear infinite;
+}
+
+@keyframes fall{to{transform:translateY(110vh)}}
+
+/* финальный экран */
+#final{
+ position:fixed;
+ inset:0;
+ display:none;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ background:linear-gradient(135deg,#ff8fc6,#ffc0e0,#ffe6f4);
+ font-size:40px;
+ text-align:center;
+ z-index:10;
+}
+
+#final small{
+ font-size:20px;
+ margin-top:10px;
+}
+
+.confetti{
+ position:absolute;
+ font-size:24px;
+ animation:confettiFall linear infinite;
+}
+
+@keyframes confettiFall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>Аня, с 8 Марта 🌸</h1>
+<div class="subtitle">Цветочков нету…</div>
+<div class="subtitle">но есть сайт 💖</div>
+
+<p>Мини-игра: поймай цветочки 🌸</p>
+
+<div id="game"></div>
+
+<div id="score">Цветочки: 0</div>
+
+<button onclick="startGame()">Начать игру</button>
+</div>
+
+<!-- финальный экран -->
+<div id="final">
+<div>Аня ты умничка 🌸💖</div>
+<small>С 8 Марта</small>
+</div>
+
+<script>
+
+/* падающие цветы на фоне */
+for(let i=0;i<25;i++){
+ const f=document.createElement('div');
+ f.className='falling';
+ f.innerText='🌸';
+ f.style.left=Math.random()*100+'vw';
+ f.style.animationDuration=4+Math.random()*6+'s';
+ f.style.fontSize=16+Math.random()*20+'px';
+ document.body.appendChild(f);
+}
+
+let score=0;
+let gameInterval;
+
+function startGame(){
+
+score=0;
+document.getElementById('score').innerText='Цветочки: 0';
+
+const game=document.getElementById('game');
+
+game.innerHTML='';
+
+clearInterval(gameInterval);
+
+/* создаём цветы */
+
+gameInterval=setInterval(()=>{
+
+ const flower=document.createElement('div');
+ flower.className='flower';
+ flower.innerText='🌸';
+
+ flower.style.left=Math.random()*290+'px';
+ flower.style.top=Math.random()*290+'px';
+
+ flower.onclick=function(){
+
+  score++;
+
+  document.getElementById('score').innerText='Цветочки: '+score;
+
+  flower.remove();
+
+  if(score>=21){
+
+   clearInterval(gameInterval);
+
+   showFinal();
+
+  }
+ }
+
+ game.appendChild(flower);
+
+ setTimeout(()=>flower.remove(),1800);
+
+},650);
+
+}
+
+function showFinal(){
+
+ const final=document.getElementById('final');
+ final.style.display='flex';
+
+ /* конфетти и цветы */
+
+ for(let i=0;i<80;i++){
+
+  const c=document.createElement('div');
+  c.className='confetti';
+
+  const items=['🌸','💖','🍬','✨'];
+  c.innerText=items[Math.floor(Math.random()*items.length)];
+
+  c.style.left=Math.random()*100+'vw';
+  c.style.top='-20px';
+  c.style.animationDuration=3+Math.random()*4+'s';
+
+  document.body.appendChild(c);
+
+ }
+
+}
+
+</script>
+
+</body>
+</html>
